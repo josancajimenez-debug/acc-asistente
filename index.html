@@ -14,8 +14,26 @@ body{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;height:100vh;heigh
 @keyframes pu{0%,100%{opacity:1}50%{opacity:.6}}
 @keyframes bn{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
 
+/* SPLASH SCREEN */
+@keyframes splash-logo-in{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes splash-text-in{from{opacity:0;transform:translateY(16px);letter-spacing:8px}to{opacity:1;transform:translateY(0);letter-spacing:2px}}
+@keyframes splash-sub-in{from{opacity:0}to{opacity:1}}
+@keyframes splash-bar{from{width:0}to{width:100%}}
+@keyframes splash-out{to{opacity:0;visibility:hidden}}
+@keyframes splash-glow{0%,100%{box-shadow:0 0 30px rgba(212,168,67,.3)}50%{box-shadow:0 0 60px rgba(212,168,67,.6)}}
+
+.splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--navy) 0%,#0F2647 40%,var(--blue) 100%);transition:opacity .6s ease;overflow:hidden}
+.splash::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,67,.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.splash.hide{animation:splash-out .6s ease forwards}
+.splash-logo{width:100px;height:100px;border-radius:28px;background:linear-gradient(135deg,var(--gold),#C4963A);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:var(--navy);letter-spacing:-1px;animation:splash-logo-in .8s cubic-bezier(.34,1.56,.64,1) both,splash-glow 2.5s ease-in-out infinite;box-shadow:0 8px 40px rgba(212,168,67,.4)}
+.splash-title{color:var(--white);font-size:32px;font-weight:800;margin-top:28px;letter-spacing:2px;animation:splash-text-in .7s ease .4s both}
+.splash-subtitle{color:var(--gold);font-size:13px;font-weight:500;letter-spacing:3px;text-transform:uppercase;margin-top:8px;animation:splash-sub-in .6s ease .8s both}
+.splash-bar-wrap{width:160px;height:3px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:36px;overflow:hidden;animation:splash-sub-in .5s ease 1s both}
+.splash-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--accent));border-radius:3px;animation:splash-bar 1.8s ease 1s both}
+.splash-footer{position:absolute;bottom:32px;color:rgba(255,255,255,.3);font-size:11px;letter-spacing:1px;animation:splash-sub-in .5s ease 1.2s both}
+
 /* HEADER */
-.header{background:linear-gradient(135deg,var(--navy),var(--blue));padding:16px 20px;display:flex;align-items:center;gap:14;box-shadow:0 4px 20px rgba(11,29,58,.3);z-index:10;flex-shrink:0}
+.header{background:linear-gradient(135deg,var(--navy),var(--blue));padding:16px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 20px rgba(11,29,58,.3);z-index:10;flex-shrink:0}
 .logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#C4963A);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.5px;box-shadow:0 3px 12px rgba(212,168,67,.4)}
 .header-text h1{color:var(--white);font-size:17px;font-weight:700;letter-spacing:-.3px}
 .header-text span{color:var(--gold);font-size:11px;font-weight:500;letter-spacing:.5px}
@@ -90,9 +108,166 @@ body{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;height:100vh;heigh
 /* WA BUTTON IN CHAT */
 .wa-chat-btn{display:inline-block;background:#25D366;color:white;padding:10px 18px;border-radius:22px;text-decoration:none;font-weight:700;font-size:12px;margin:6px 0;box-shadow:0 3px 10px rgba(37,211,102,0.35);cursor:pointer;transition:all 0.2s}
 .wa-chat-btn:hover{background:#1EBE5A;transform:translateY(-1px)}
+
+/* ═══════════════════════════════════════ */
+/* RESPONSIVE DESIGN                       */
+/* ═══════════════════════════════════════ */
+
+/* ── Pantallas muy pequeñas (< 360px) ── */
+@media(max-width:359px){
+  .header{padding:12px 10px;gap:8px}
+  .logo{width:38px;height:38px;font-size:11px;border-radius:10px}
+  .header-text h1{font-size:14px}
+  .header-text span{font-size:9px}
+  .status span{display:none}
+  .chat{padding:12px 8px}
+  .welcome-card{padding:16px 12px}
+  .welcome-card h2{font-size:17px}
+  .welcome-card p{font-size:12px}
+  .services-grid{grid-template-columns:1fr;gap:8px}
+  .scard{padding:12px 10px}
+  .scard .icon{font-size:22px;margin-bottom:4px}
+  .scard h3{font-size:12px}
+  .scard p{font-size:10px}
+  .chip{padding:6px 10px;font-size:11px}
+  .bubble{max-width:88%;font-size:13px;padding:10px 12px}
+  .avatar{width:30px;height:30px;font-size:11px;margin-right:6px}
+  .input-row input{font-size:13px}
+  .wa-float{width:48px;height:48px;bottom:78px;right:12px}
+  .wa-float svg{width:24px;height:24px}
+  .wa-float-label{bottom:86px;right:68px;font-size:10px;padding:4px 10px}
+  .tag{font-size:10px;padding:5px 10px}
+  .contact-box{font-size:10px}
+}
+
+/* ── Tablets (≥ 600px) ── */
+@media(min-width:600px){
+  .chat{padding:24px 32px}
+  .welcome-card{padding:32px 28px;max-width:560px;margin:0 auto 20px}
+  .welcome-card h2{font-size:24px}
+  .welcome-card p{font-size:14px;max-width:460px}
+  .services-grid{max-width:560px;margin:0 auto 20px}
+  .scard{padding:20px 16px}
+  .scard .icon{font-size:32px}
+  .scard h3{font-size:14px}
+  .scard p{font-size:12px}
+  .chips{max-width:560px;margin:0 auto;justify-content:center}
+  .chip{font-size:13px;padding:8px 16px}
+  .section-label{text-align:center;font-size:12px}
+  .info-tags{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+  .msg-row{max-width:600px;margin-left:auto;margin-right:auto;margin-bottom:14px}
+  .bubble{font-size:14px;padding:14px 18px}
+  .input-area{padding:14px 32px 18px}
+  .input-row{max-width:600px;margin:0 auto}
+  .footer-text{font-size:11px}
+  .wa-float{bottom:90px;right:24px;width:58px;height:58px}
+  .wa-float svg{width:32px;height:32px}
+  .wa-float-label{bottom:98px;right:90px;font-size:12px}
+}
+
+/* ── Tablets landscape / pantallas medianas (≥ 768px) ── */
+@media(min-width:768px){
+  .header{padding:18px 32px;gap:16px}
+  .logo{width:52px;height:52px;font-size:14px;border-radius:16px}
+  .header-text h1{font-size:20px}
+  .header-text span{font-size:12px}
+  .chat{padding:28px 40px}
+  .welcome-card{max-width:640px;padding:36px 32px;border-radius:22px}
+  .welcome-card h2{font-size:26px}
+  .welcome-card p{font-size:15px;max-width:500px}
+  .services-grid{max-width:640px;gap:14px}
+  .scard{padding:22px 18px;border-radius:16px}
+  .chips{max-width:640px}
+  .msg-row{max-width:680px}
+  .bubble{max-width:70%}
+  .input-row{max-width:680px;border-radius:16px}
+  .input-row input{font-size:15px;padding:12px 0}
+  .send-btn{width:46px;height:46px;border-radius:14px;font-size:20px}
+}
+
+/* ── Escritorio (≥ 1024px) ── */
+@media(min-width:1024px){
+  .header{padding:18px 48px}
+  .header-text h1{font-size:22px}
+  .header-text span{font-size:13px;letter-spacing:.8px}
+  .chat{padding:32px 48px}
+  .welcome-card{max-width:720px;padding:40px 36px}
+  .welcome-card h2{font-size:28px}
+  .welcome-card p{font-size:15px;max-width:540px}
+  .services-grid{max-width:720px;grid-template-columns:repeat(4,1fr);gap:16px}
+  .scard{padding:24px 16px}
+  .chips{max-width:720px}
+  .chip{padding:9px 18px;font-size:13px}
+  .section-label{font-size:12px;letter-spacing:1.5px}
+  .msg-row{max-width:740px}
+  .bubble{max-width:65%;font-size:14.5px;line-height:1.7}
+  .input-area{padding:16px 48px 20px}
+  .input-row{max-width:740px;padding:6px 8px 6px 20px}
+  .input-row input{font-size:15px;padding:14px 0}
+  .send-btn{width:48px;height:48px}
+  .wa-float{bottom:95px;right:32px;width:60px;height:60px}
+  .wa-float svg{width:34px;height:34px}
+  .wa-float-label{bottom:105px;right:100px}
+}
+
+/* ── Pantallas grandes (≥ 1280px) ── */
+@media(min-width:1280px){
+  .header{padding:20px 80px}
+  .chat{padding:36px 80px}
+  .welcome-card{max-width:800px;padding:48px 44px;border-radius:24px}
+  .welcome-card h2{font-size:30px}
+  .welcome-card p{font-size:16px;max-width:580px}
+  .services-grid{max-width:800px}
+  .scard{padding:28px 20px;border-radius:18px}
+  .scard .icon{font-size:36px;margin-bottom:10px}
+  .scard h3{font-size:15px}
+  .scard p{font-size:12px}
+  .chips{max-width:800px}
+  .msg-row{max-width:800px}
+  .bubble{max-width:60%;padding:16px 22px;font-size:15px}
+  .avatar{width:40px;height:40px;font-size:14px}
+  .input-area{padding:18px 80px 22px}
+  .input-row{max-width:800px}
+  .wa-float{right:40px;bottom:100px}
+}
+
+/* ── Orientación landscape en móviles ── */
+@media(max-height:500px) and (orientation:landscape){
+  .header{padding:8px 16px}
+  .logo{width:36px;height:36px;font-size:10px}
+  .header-text h1{font-size:14px}
+  .header-text span{font-size:9px}
+  .chat{padding:10px 12px}
+  .welcome-card{padding:14px 12px;margin-bottom:10px}
+  .welcome-card .wave{font-size:24px;margin-bottom:4px}
+  .welcome-card h2{font-size:16px}
+  .welcome-card p{font-size:11px}
+  .services-grid{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+  .scard{padding:8px 6px}
+  .scard .icon{font-size:20px;margin-bottom:2px}
+  .scard h3{font-size:11px}
+  .scard p{font-size:9px;display:none}
+  .chips{gap:4px}
+  .chip{padding:4px 10px;font-size:10px}
+  .input-area{padding:6px 12px 8px}
+  .input-row input{padding:6px 0;font-size:13px}
+  .send-btn{width:36px;height:36px}
+  .wa-float{width:44px;height:44px;bottom:60px;right:12px}
+  .wa-float svg{width:22px;height:22px}
+  .wa-float-label{display:none!important}
+}
 </style>
 </head>
 <body>
+
+<!-- SPLASH SCREEN -->
+<div class="splash" id="splash">
+  <div class="splash-logo">ACC</div>
+  <div class="splash-title">ACC.CONTADORES</div>
+  <div class="splash-subtitle">Servicios Contables Profesionales</div>
+  <div class="splash-bar-wrap"><div class="splash-bar-fill"></div></div>
+  <div class="splash-footer">Miramar, Puntarenas — Costa Rica</div>
+</div>
 
 <!-- HEADER -->
 <div class="header">
@@ -146,7 +321,7 @@ cita_datos: "¡Gracias por sus datos! ✅<br><br>Para que nuestro equipo reciba 
 cotizacion_inicio: "¡Con gusto le preparamos una cotización! 💰<br><br>Para enviarle una propuesta personalizada, necesitamos conocer:<br><br>1️⃣ <strong>Tipo de servicio</strong> que requiere<br>2️⃣ <strong>Tamaño de su empresa</strong> (micro, pequeña, mediana, grande)<br>3️⃣ <strong>Sector económico</strong><br>4️⃣ <strong>Volumen aproximado de transacciones mensuales</strong><br>5️⃣ <strong>Correo electrónico</strong> para enviar la propuesta<br><br>Puede escribirme los datos aquí o contactarnos:<br>📱 <strong>WhatsApp:</strong> <a href='https://wa.me/50683380469' style='color:var(--accent)'>8338-0469</a>",
 cotizacion_datos: "¡Excelente! ✅ Para que nuestro equipo reciba su solicitud de cotización al instante, toque el botón verde de abajo. Se abrirá WhatsApp con sus datos — solo presione <strong>Enviar</strong>.<br><br>WHATSAPP_COTIZACION_BTN<br><br>Le enviaremos una <strong>propuesta formal</strong> por correo electrónico.<br><br>¿Puedo ayudarle con algo más?",
 tarifas: "Nuestras tarifas varían según el tipo de servicio, complejidad y volumen de trabajo. Cada cliente recibe una <strong>cotización personalizada</strong>.<br><br>¿Le gustaría que iniciemos el proceso de cotización? Solo necesito algunos datos básicos de su empresa.<br><br>También puede contactarnos:<br>📱 <strong>WhatsApp:</strong> <a href='https://wa.me/50683380469' style='color:var(--accent)'>8338-0469</a>",
-pymes: "¡Por supuesto! 🏢 En <strong>ACC.CONTADORES</strong> trabajamos ampliamente con PYMES.<br><br>Ofrecemos servicios especializados:<br>• <strong>Inscripción como PYMES</strong> ante el MEIC<br>• Contabilidad mensual bajo NIIF para PYMES<br>• Declaraciones tributarias (101, 104, 150, 151)<br>• Régimen de Tributación Simplificada<br>• Constancias de Ingresos para trámites bancarios<br>• Elaboración de Flujos de Efectivo<br>• Análisis de costos<br>• Capacitaciones en Educación Financiera<br><br>Cada servicio se ajusta al tamaño y necesidades de su negocio. ¿Le gustaría solicitar una cotización?",
+pymes: "¡Por supuesto! 🏢 En <strong>ACC.CONTADORES</strong> trabajamos ampliamente con PYMES.<br><br>Ofrecemos servicios especializados:<br>• <strong>Inscripción como PYMES</strong> ante el MEIC<br>• Contabilidad mensual bajo NIIF para PYMES<br>• Declaraciones tributarias (101, 104, 150, 151)<br>• Régimen de Tributación Simplificada<br>• Constancias de Ingresos para trámites bancarios<br>• Elaboración de Flujos de Efectivo<br>• Análisis de costos<br>• Capacitaciones en Educación Financiera<br><br>Cada servicio se ajusta al tamaño y necesidades de su negocio.<br><br>Revise los beneficios de inscribirse como PYME (MEIC) o PYMPA (MAG):<br><a href='https://claude.ai/artifact/HkrZVnqvatTQHApSxfpsfi' target='_blank' rel='noopener' style='display:inline-block;background:var(--accent);color:white;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 3px 12px rgba(0,0,0,0.2)'>📘 Ver Beneficios PYME y PYMPA</a><br><br>¿Le gustaría solicitar una cotización?",
 iva: "El <strong>Impuesto al Valor Agregado (IVA)</strong> en Costa Rica tiene una tarifa general del <strong>13%</strong>, con tarifas reducidas del 4%, 2% y 1% para ciertos bienes y servicios.<br><br>Puntos clave:<br>• Se aplica sobre venta de bienes y prestación de servicios<br>• Existen bienes exentos (canasta básica, educación, salud)<br>• Se declara mensualmente con la <strong>104</strong><br>• Se debe emitir factura electrónica con desglose del IVA<br><br>¿Tiene consulta específica sobre el IVA?",
 d101: "La <strong>declaración 101</strong> es la Declaración Jurada del Impuesto sobre la Renta.<br><br>📅 <strong>Vencimiento:</strong> Anual, generalmente <strong>2 meses y 15 días</strong> después del cierre del período fiscal.<br><br>📋 <strong>Períodos fiscales:</strong><br>• Tradicional: 1 enero al 31 diciembre<br>• Especial: según actividad (agrícola, pecuaria)<br><br>⚠️ Las fechas pueden variar. Confirme con nuestro equipo:<br>📱 <a href='https://wa.me/50683380469' style='color:var(--accent)'>8338-0469</a>",
 d104: "La <strong>declaración 104</strong> es la Declaración del IVA.<br><br>📅 <strong>Vencimiento:</strong> <strong>Mensual</strong>, primeros 15 días naturales del mes siguiente.<br><br>📋 Aspectos clave:<br>• Reporta ventas y compras con IVA del mes<br>• Se calcula IVA débito menos IVA crédito<br>• Se presenta en el sistema ATV<br><br>¿Necesita ayuda con su 104?",
@@ -165,7 +340,8 @@ flujo_efectivo: "El <strong>Flujo de Efectivo</strong> es un estado financiero q
 analisis_costos: "El <strong>Análisis de Costos</strong> le permite conocer con precisión cuánto le cuesta producir o prestar sus servicios.<br><br>📋 <strong>Incluye:</strong><br>• Clasificación de costos fijos y variables<br>• Punto de equilibrio<br>• Margen de contribución<br>• Costeo por producto o servicio<br>• Recomendaciones para optimizar sus costos<br><br>Este análisis es clave para fijar precios competitivos y mejorar la rentabilidad de su negocio.<br><br>¿Le interesa una cotización para este servicio?",
 regimen_agropecuario: "El <strong>Régimen Especial Agropecuario</strong> es un régimen tributario especial para actividades del sector agropecuario en Costa Rica.<br><br>📋 <strong>Declaraciones que gestionamos:</strong><br>• <strong>151:</strong> IVA Régimen Especial Agropecuario (Cuatrimestral)<br>• <strong>152:</strong> IVA Régimen Especial Agropecuario (Anual)<br><br>📋 <strong>Servicios:</strong><br>• Contabilidad especializada para el sector agropecuario<br>• Presentación de declaraciones en los plazos establecidos<br>• Asesoría sobre beneficios y obligaciones del régimen<br><br>¿Tiene una actividad agropecuaria y necesita asesoría?",
 sanciones: "La <strong>Autoliquidación de Sanciones por Infracciones Administrativas (176)</strong> permite al contribuyente corregir incumplimientos tributarios de forma voluntaria.<br><br>📋 <strong>Casos comunes:</strong><br>• Presentación tardía de declaraciones<br>• Omisión de declaraciones<br>• Errores en declaraciones presentadas<br>• Morosidad en pagos tributarios<br><br>La autoliquidación voluntaria generalmente resulta en <strong>sanciones reducidas</strong> comparado con las que impone directamente la Administración Tributaria.<br><br>Le ayudamos a regularizar su situación. Contáctenos:<br>📱 <a href='https://wa.me/50683380469' style='color:var(--accent)'>8338-0469</a>",
-inscripcion_pymes: "La <strong>Inscripción como PYME</strong> ante el Ministerio de Economía, Industria y Comercio (MEIC) le da acceso a beneficios importantes:<br><br>📋 <strong>Beneficios:</strong><br>• Acceso a programas de apoyo gubernamental<br>• Condiciones especiales de financiamiento<br>• Participación preferencial en compras del Estado<br>• Capacitaciones y asistencia técnica<br>• Simplificación de trámites<br><br>En ACC.CONTADORES le ayudamos con todo el proceso de inscripción y los requisitos necesarios.<br><br>¿Le gustaría inscribir su empresa como PYME?",
+inscripcion_pymes: "La <strong>Inscripción como PYME</strong> ante el Ministerio de Economía, Industria y Comercio (MEIC) le da acceso a beneficios importantes:<br><br>📋 <strong>Beneficios:</strong><br>• Acceso a programas de apoyo gubernamental<br>• Condiciones especiales de financiamiento<br>• Participación preferencial en compras del Estado<br>• Capacitaciones y asistencia técnica<br>• Simplificación de trámites<br><br>En ACC.CONTADORES le ayudamos con todo el proceso de inscripción y los requisitos necesarios.<br><br>Revise el detalle completo de beneficios PYME y PYMPA:<br><a href='https://claude.ai/artifact/HkrZVnqvatTQHApSxfpsfi' target='_blank' rel='noopener' style='display:inline-block;background:var(--accent);color:white;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 3px 12px rgba(0,0,0,0.2)'>📘 Ver Beneficios PYME y PYMPA</a><br><br>¿Le gustaría inscribir su empresa como PYME?",
+beneficios_pyme: "📘 <strong>Beneficios PYME y PYMPA</strong><br><br>Preparamos una guía con los beneficios de inscribirse como <strong>PYME</strong> ante el MEIC y como <strong>PYMPA</strong> (pequeño y mediano productor agropecuario) ante el MAG.<br><br><a href='https://claude.ai/artifact/HkrZVnqvatTQHApSxfpsfi' target='_blank' rel='noopener' style='display:inline-block;background:var(--accent);color:white;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 3px 12px rgba(0,0,0,0.2)'>📘 Ver Beneficios PYME y PYMPA</a><br><br>En ACC.CONTADORES le ayudamos con la inscripción y los requisitos. ¿Desea que le ayudemos con el trámite?",
 educacion_financiera: "Ofrecemos <strong>Capacitaciones en Educación Financiera</strong> para empresarios, emprendedores y público en general.<br><br>📋 <strong>Temas que cubrimos:</strong><br>• Manejo de finanzas personales y empresariales<br>• Presupuesto y control de gastos<br>• Interpretación de estados financieros<br>• Planificación tributaria<br>• Gestión de flujo de efectivo<br>• Análisis de costos y rentabilidad<br><br>Las capacitaciones pueden ser presenciales o virtuales, individuales o grupales.<br><br>¿Le interesa conocer más sobre nuestras capacitaciones?",
 traspaso_inmuebles: "El <strong>Impuesto de Traspaso de Bienes Inmuebles (170)</strong> grava la transferencia de propiedades en Costa Rica.<br><br>📋 <strong>Aspectos clave:</strong><br>• La tarifa es del <strong>1.5%</strong> sobre el valor de la propiedad<br>• Lo pagan tanto comprador como vendedor (cada uno la mitad)<br>• Se presenta ante la DGT al momento del traspaso<br><br>Le ayudamos con el cálculo y la presentación de esta declaración.<br><br>📱 <a href='https://wa.me/50683380469' style='color:var(--accent)'>8338-0469</a>",
 impuestos: "En <strong>ACC.CONTADORES</strong> gestionamos todas las obligaciones tributarias ante la DGT de Costa Rica:<br><br>📋 <strong>Impuesto sobre las Utilidades:</strong><br>• 101, 102, 103 (PF, PJ, PP)<br>• 104, 105 (Régimen Simplificado PF/PJ)<br><br>📋 <strong>IVA:</strong><br>• 150 IVA general<br>• 151 Régimen Especial Agropecuario (cuatrimestral/anual)<br>• 152, 153 Régimen Simplificado<br>• 157 Régimen Bienes Usados<br><br>📋 <strong>Rentas de Capital:</strong><br>• Inmobiliario (116, 117, 118)<br>• Mobiliario (113, 114, 115)<br>• Ganancias y pérdidas de capital (110, 111, 112)<br>• Rentas pasivas fuente extranjera<br><br>📋 <strong>Retenciones en la Fuente:</strong><br>• Salarios y pagos laborales (137, 138, 139)<br>• Pago a cuenta 2% y 3% (143, 144, 145, 146)<br>• Dividendos y participaciones (131, 132, 133)<br>• Capital mobiliario e intereses (134, 135, 136)<br>• Remesas al exterior (140, 141, 142)<br>• Ganancias de capital domiciliados/no domiciliados<br><br>📋 <strong>Otros:</strong><br>• 170 Traspaso de bienes inmuebles<br>• 176 Autoliquidación de sanciones<br>• 270 Informativa<br>• Sociedades Inactivas<br><br>¿Necesita ayuda con alguna declaración específica?",
@@ -210,6 +386,7 @@ const INTENTS = [
 {id:"costs",kw:["análisis de costos","analisis de costos","costos","costeo","punto de equilibrio","margen de contribución"],resp:()=>KB.analisis_costos},
 {id:"agro",kw:["agropecuario","régimen agropecuario","regimen agropecuario","agrícola","agricola","pecuario","d-151","151","d-152","152","cuatrimestral"],resp:()=>KB.regimen_agropecuario},
 {id:"sanctions",kw:["sanción","sancion","sanciones","multa","multas","infracción","infraccion","d-176","176","autoliquidación","autoliquidacion","morosidad","tardía","tardia"],resp:()=>KB.sanciones},
+{id:"pyme_benefits",kw:["beneficios pyme","beneficios de ser pyme","beneficios pympa","pympa","exoneración pyme","exoneracion pyme"],resp:()=>KB.beneficios_pyme},
 {id:"pyme_reg",kw:["inscripción pyme","inscripcion pyme","inscribir pyme","registro pyme","meic","inscripción como pyme","inscripcion como pyme"],resp:()=>KB.inscripcion_pymes},
 {id:"fin_edu",kw:["educación financiera","educacion financiera","capacitación financiera","capacitacion financiera","curso finanzas","taller finanzas","capacitaciones"],resp:()=>KB.educacion_financiera},
 {id:"transfer",kw:["traspaso","traspaso de inmuebles","traspaso bienes","d-170","170","traspaso propiedad","transferencia inmueble"],resp:()=>KB.traspaso_inmuebles},
@@ -327,6 +504,7 @@ function showWelcome() {
         <button class="chip" onclick="sendQuick('¿Cuáles son sus tarifas?')">¿Cuáles son sus tarifas?</button>
         <button class="chip" onclick="sendQuick('Necesito ayuda con mis impuestos')">Ayuda con impuestos</button>
         <button class="chip" onclick="sendQuick('¿Trabajan con PYMES?')">¿Trabajan con PYMES?</button>
+        <button class="chip" onclick="sendQuick('Beneficios PYME y PYMPA')">Beneficios PYME y PYMPA</button>
         <button class="chip" onclick="sendQuick('¿Cómo los contacto?')">¿Cómo los contacto?</button>
         <button class="chip" onclick="sendQuick('¿Qué es la clave numérica?')">Clave numérica</button>
       </div>
@@ -442,9 +620,14 @@ function resetChat() {
   userInput.focus();
 }
 
-// Init
-showWelcome();
-userInput.focus();
+// Init — esperar a que el splash termine
+setTimeout(() => {
+  const splash = document.getElementById("splash");
+  splash.classList.add("hide");
+  splash.addEventListener("animationend", () => splash.remove());
+  showWelcome();
+  userInput.focus();
+}, 3000);
 
 // Hide floating label after 5 seconds
 setTimeout(() => {
